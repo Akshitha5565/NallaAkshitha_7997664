@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Exercise 1: HTML5 Base Template -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityConnect - Community Event Portal</title>
+
+  <!-- Internal CSS (Exercise 3) -->
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      color: #333;
+    }
+
+    /* Exercise 2: Navbar */
+    nav {
+      background-color: #1a3c5e;
+      padding: 14px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav .logo {
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    nav ul li a {
+      color: #cce0ff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 14px;
+      display: block;
+    }
+
+    nav ul li a:hover {
+      background-color: #f39c12;
+      color: white;
+    }
+
+    nav .help-link {
+      color: #f39c12;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav .help-link:hover { text-decoration: underline; }
+
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: white;
+    }
+
+    /* Sections */
+    section {
+      background: white;
+      margin: 15px auto;
+      max-width: 900px;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    section h2 {
+      color: #1a3c5e;
+      margin-bottom: 18px;
+      font-size: 22px;
+      border-bottom: 2px solid #f39c12;
+      padding-bottom: 8px;
+    }
+
+    /* Exercise 3: Welcome Banner */
+    #welcomeBanner {
+      background-color: #1a3c5e;
+      color: white;
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    #welcomeBanner h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    #welcomeBanner p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* .highlight class */
+    .highlight {
+      background-color: #fff3cd;
+      padding: 8px 12px;
+      border-left: 4px solid #f39c12;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    /* Exercise 4: Gallery Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    caption {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    table td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+      background: #fafafa;
+    }
+
+    table td p {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* Image class with border */
+    .gallery-img {
+      width: 220px;
+      height: 140px;
+      object-fit: cover;
+      border: 3px solid #1a3c5e;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto;
+      transition: transform 0.2s;
+    }
+
+    .gallery-img:hover { transform: scale(1.03); }
+
+    /* Exercise 5: Form */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #1a3c5e;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      max-width: 450px;
+      padding: 9px 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #1a3c5e;
+    }
+
+    .btn-submit {
+      background-color: #1a3c5e;
+      color: white;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 5px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .btn-submit:hover { background-color: #f39c12; }
+
+    output {
+      display: block;
+      margin-top: 14px;
+      padding: 10px 15px;
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    #feeDisplay {
+      color: #c0392b;
+      font-weight: bold;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    #charCount, #feedbackCount {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* Exercise 6: Feedback image */
+    #feedbackImg {
+      width: 220px;
+      height: 140px;
+      border: 3px solid #1a3c5e;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block;
+      margin-bottom: 8px;
+      transition: width 0.3s, height 0.3s;
+    }
+
+    /* Exercise 7: Video */
+    #promoVideo {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 8px;
+      border: 3px solid #1a3c5e;
+      display: block;
+    }
+
+    #videoStatus {
+      margin-top: 8px;
+      color: green;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* Exercise 8: Preferences */
+    .btn-clear {
+      background-color: #c0392b;
+      color: white;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-clear:hover { background-color: #e74c3c; }
+
+    #prefStatus {
+      margin-top: 8px;
+      color: green;
+      font-size: 14px;
+    }
+
+    /* Exercise 9: Geolocation */
+    .btn-geo {
+      background-color: #27ae60;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-geo:hover { background-color: #2ecc71; }
+
+    #locationResult {
+      margin-top: 10px;
+      color: #1a3c5e;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1a3c5e;
+      color: #cce0ff;
+      text-align: center;
+      padding: 18px;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      nav ul.open { display: flex; flex-direction: column; width: 100%; }
+      .hamburger { display: flex; }
+      .gallery-img { width: 100%; height: auto; }
+      #feedbackImg { width: 100%; height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">🏙️ CityConnect</div>
+
+  <!-- Exercise 2: nav with anchor links -->
+  <ul id="navMenu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#register">Register</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#preferences">Preferences</a></li>
+    <li><a href="#location">Nearby</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <!-- Exercise 2: external link -->
+  <a href="help.html" target="_blank" class="help-link">Help ↗</a>
+
+  <!-- Mobile hamburger -->
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Main Content -->
+<main>
+
+  <!-- Exercise 3: Welcome Banner with id, class, inline style -->
+  <section id="home">
+    <div id="welcomeBanner">
+      <h1>Welcome to the Community Event Portal</h1>
+      <p>Register for events, explore locations, and access city services.</p>
+      <p style="margin-top: 10px;">
+        Special Offer:
+        <span style="color: #f39c12; font-weight: bold; font-size: 16px;">
+          Free entry for first-time registrations! 🎉
+        </span>
+      </p>
+    </div>
+    <p class="highlight">📅 New events added every week — don't miss out!</p>
+  </section>
+
+  <!-- Exercise 4: Image Gallery Table -->
+  <section id="gallery">
+    <h2>Event Gallery</h2>
+    <table border="1">
+      <caption>Photos from Past Community Events</caption>
+
+      <!-- Row 1 -->
+      <tr>
+        <td>
+          <img
+            src="https://picsum.photos/seed/music/400/250"
+            alt="Annual Music Festival"
+            title="Annual Music Festival 2024"
+            class="gallery-img"
+            ondblclick="enlargeImage(this)">
+          <p>🎵 Music Festival</p>
+        </td>
+        <td>
+          <img
+            src="https://picsum.photos/seed/food/400/250"
+            alt="Community Food Fair"
+            title="Community Food Fair 2024"
+            class="gallery-img"
+            ondblclick="enlargeImage(this)">
+          <p>🍲 Food Fair</p>
+        </td>
+        <td>
+          <img
+            src="https://picsum.photos/seed/sports/400/250"
+            alt="City Sports Day"
+            title="City Sports Day 2024"
+            class="gallery-img"
+            ondblclick="enlargeImage(this)">
+          <p>⚽ Sports Day</p>
+        </td>
+      </tr>
+
+      <!-- Row 2 -->
+      <tr>
+        <td>
+          <img
+            src="https://picsum.photos/seed/art/400/250"
+            alt="Local Art Exhibition"
+            title="Local Art Exhibition 2024"
+            class="gallery-img"
+            ondblclick="enlargeImage(this)">
+          <p>🎨 Art Exhibition</p>
+        </td>
+        <td>
+          <img
+            src="https://picsum.photos/seed/health/400/250"
+            alt="Free Health Camp"
+            title="Free Health Camp 2024"
+            class="gallery-img"
+            ondblclick="enlargeImage(this)">
+          <p>🏥 Health Camp</p>
+        </td>
+        <td>
+          <img
+            src="https://picsum.photos/seed/tree/400/250"
+            alt="Tree Plantation Drive"
+            title="Tree Plantation Drive 2024"
+            class="gallery-img"
+            ondblclick="enlargeImage(this)">
+          <p>🌳 Tree Plantation</p>
+        </td>
+      </tr>
+    </table>
+    <p style="margin-top:10px; font-size:13px; color:#888;">💡 Double-click any image to enlarge it</p>
+  </section>
+
+  <!-- Exercise 5: Event Registration Form -->
+  <section id="register">
+    <h2>Event Registration</h2>
+    <form id="registrationForm">
+
+      <!-- Name -->
+      <div class="form-group">
+        <label for="name">Full Name:</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your full name"
+          required
+          autofocus>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email Address:</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          required>
+      </div>
+
+      <!-- Phone (Exercise 6: onblur validation) -->
+      <div class="form-group">
+        <label for="phone">Phone Number:</label>
+        <input
+          type="text"
+          id="phone"
+          name="phone"
+          placeholder="Enter 10-digit phone number"
+          onblur="validatePhone(this.value)">
+      </div>
+
+      <!-- Date -->
+      <div class="form-group">
+        <label for="eventDate">Preferred Date:</label>
+        <input
+          type="date"
+          id="eventDate"
+          name="eventDate"
+          required>
+      </div>
+
+      <!-- Event Type (Exercise 6: onchange fee) -->
+      <div class="form-group">
+        <label for="eventType">Event Type:</label>
+        <select id="eventType" name="eventType" onchange="showFee(this.value)">
+          <option value="">-- Select an Event --</option>
+          <option value="music">🎵 Music Festival</option>
+          <option value="food">🍲 Food Fair</option>
+          <option value="sports">⚽ Sports Day</option>
+          <option value="art">🎨 Art Exhibition</option>
+          <option value="health">🏥 Health Camp</option>
+        </select>
+        <p id="feeDisplay"></p>
+      </div>
+
+      <!-- Message -->
+      <div class="form-group">
+        <label for="message">Message / Special Requirements:</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          placeholder="Any special requirements?"
+          onkeyup="countChars(this.value)"></textarea>
+        <p id="charCount">Characters: 0</p>
+      </div>
+
+      <!-- Submit (Exercise 6: onclick) -->
+      <button type="button" class="btn-submit" onclick="submitForm()">
+        ✅ Submit Registration
+      </button>
+
+      <!-- Exercise 5: output element -->
+      <output id="formOutput"></output>
+
+    </form>
+  </section>
+
+  <!-- Exercise 6: Feedback with Event Handling -->
+  <section id="feedback">
+    <h2>Event Feedback</h2>
+
+    <!-- ondblclick to enlarge -->
+    <img
+      src="https://picsum.photos/seed/event/400/250"
+      alt="Community Event"
+      id="feedbackImg"
+      title="Double-click to enlarge"
+      ondblclick="enlargeImage(this)">
+    <p style="font-size:13px; color:#888; margin-bottom:14px;">💡 Double-click the image to enlarge / shrink</p>
+
+    <div class="form-group">
+      <label for="feedbackText">Your Feedback:</label>
+      <textarea
+        id="feedbackText"
+        rows="4"
+        placeholder="Share your experience..."
+        onkeyup="countFeedback(this.value)"></textarea>
+      <p id="feedbackCount">Characters: 0</p>
+    </div>
+
+    <button type="button" class="btn-submit" onclick="submitFeedback()">
+      💬 Submit Feedback
+    </button>
+    <output id="feedbackOutput"></output>
+  </section>
+
+  <!-- Exercise 7: Video Invite -->
+  <section id="video">
+    <h2>Event Promo Video</h2>
+    <p style="margin-bottom:12px; font-size:14px; color:#555;">
+      Watch a short promo of our upcoming community events:
+    </p>
+
+    <!-- Using a real public sample MP4 video -->
+    <video
+      id="promoVideo"
+      controls
+      oncanplay="videoReady()"
+      onloadstart="document.getElementById('videoStatus').innerText = '⏳ Loading video...'">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <p id="videoStatus"></p>
+  </section>
+
+  <!-- Exercise 8: Saving User Preferences -->
+  <section id="preferences">
+    <h2>Your Preferences</h2>
+    <p style="font-size:14px; color:#555; margin-bottom:12px;">
+      We save your preferred event type so you don't have to select it every time.
+    </p>
+
+    <div class="form-group">
+      <label for="prefEvent">Preferred Event Type:</label>
+      <select id="prefEvent" onchange="savePreference(this.value)">
+        <option value="">-- Select --</option>
+        <option value="music">🎵 Music Festival</option>
+        <option value="food">🍲 Food Fair</option>
+        <option value="sports">⚽ Sports Day</option>
+        <option value="art">🎨 Art Exhibition</option>
+        <option value="health">🏥 Health Camp</option>
+      </select>
+    </div>
+
+    <p id="prefStatus"></p>
+    <button type="button" class="btn-clear" onclick="clearPreferences()">
+      🗑️ Clear Preferences
+    </button>
+  </section>
+
+  <!-- Exercise 9: Geolocation -->
+  <section id="location">
+    <h2>Find Nearby Events</h2>
+    <p style="font-size:14px; color:#555; margin-bottom:12px;">
+      Click the button below to find community events near your location.
+    </p>
+    <button type="button" class="btn-geo" onclick="findNearbyEvents()">
+      📍 Find Nearby Events
+    </button>
+    <p id="locationResult"></p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>📧 Email: <a href="mailto:support@cityconnect.gov">support@cityconnect.gov</a></p>
+    <p style="margin-top:8px;">📞 Phone: 1800-123-4567</p>
+    <p style="margin-top:8px;">
+      Need more help?
+      <a href="help.html" target="_blank" style="color:#1a3c5e; font-weight:bold;">
+        Open Help Page ↗
+      </a>
+    </p>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 CityConnect — Community Event Portal. All rights reserved.</p>
+</footer>
+
+<!-- Exercise 10: JavaScript - all exercises in one file -->
+<script>
+
+  // ── Exercise 10: Console logs for DevTools ──
+  console.log("✅ CityConnect portal loaded.");
+  console.log("Open DevTools (F12) → Console tab to see logs.");
+  console.log("Go to Sources tab → app section to add breakpoints.");
+
+  // ── Mobile hamburger ──
+  function toggleMenu() {
+    var menu = document.getElementById("navMenu");
+    menu.classList.toggle("open");
+  }
+
+  // ── Exercise 8: Load saved preference on page load ──
+  window.onload = function () {
+    var saved = localStorage.getItem("preferredEvent");
+    if (saved) {
+      var select = document.getElementById("prefEvent");
+      select.value = saved;
+      document.getElementById("prefStatus").innerText =
+        "✅ Loaded your saved preference: " + saved;
+      console.log("Preference loaded from localStorage:", saved);
+    }
+  };
+
+  // ── Exercise 7: onbeforeunload ──
+  window.onbeforeunload = function () {
+    var name = document.getElementById("name").value;
+    if (name.length > 0) {
+      return "You have an unfinished registration. Are you sure you want to leave?";
+    }
+  };
+
+  // ── Exercise 6: onblur - phone validation ──
+  function validatePhone(value) {
+    var phone = value.trim();
+    if (phone === "") return;
+    if (phone.length !== 10 || isNaN(phone)) {
+      alert("⚠️ Please enter a valid 10-digit phone number.");
+    } else {
+      console.log("Phone valid:", phone);
+    }
+  }
+
+  // ── Exercise 6: onchange - show event fee ──
+  function showFee(value) {
+    var fees = {
+      music:  "Entry Fee: FREE 🎉",
+      food:   "Entry Fee: ₹50",
+      sports: "Entry Fee: ₹20",
+      art:    "Entry Fee: ₹30",
+      health: "Entry Fee: FREE 🏥"
+    };
+    var display = document.getElementById("feeDisplay");
+    display.innerText = fees[value] || "";
+    console.log("Event selected:", value, "→", fees[value]);
+  }
+
+  // ── Exercise 5 + 6: onclick - submit form ──
+  function submitForm() {
+    var name      = document.getElementById("name").value.trim();
+    var email     = document.getElementById("email").value.trim();
+    var eventType = document.getElementById("eventType").value;
+    var date      = document.getElementById("eventDate").value;
+
+    if (!name || !email || !eventType || !date) {
+      alert("⚠️ Please fill in all required fields.");
+      return;
+    }
+
+    var output = document.getElementById("formOutput");
+    output.value =
+      "🎉 Thank you, " + name + "! You are registered for the " +
+      eventType + " event on " + date + ". Confirmation sent to " + email + ".";
+
+    console.log("Form submitted:", { name, email, eventType, date });
+  }
+
+  // ── Exercise 6: onkeyup - character counter (message) ──
+  function countChars(value) {
+    document.getElementById("charCount").innerText = "Characters: " + value.length;
+  }
+
+  // ── Exercise 6: onkeyup - character counter (feedback) ──
+  function countFeedback(value) {
+    document.getElementById("feedbackCount").innerText = "Characters: " + value.length;
+  }
+
+  // ── Exercise 6: ondblclick - enlarge/shrink image ──
+  function enlargeImage(img) {
+    if (img.style.width === "400px") {
+      // Shrink back
+      img.style.width  = "";
+      img.style.height = "";
+    } else {
+      // Enlarge
+      img.style.width  = "400px";
+      img.style.height = "260px";
+    }
+  }
+
+  // ── Feedback submit ──
+  function submitFeedback() {
+    var text = document.getElementById("feedbackText").value.trim();
+    if (!text) {
+      alert("⚠️ Please write your feedback before submitting.");
+      return;
+    }
+    document.getElementById("feedbackOutput").value =
+      "✅ Thank you for your feedback!";
+    console.log("Feedback submitted:", text);
+  }
+
+  // ── Exercise 7: oncanplay ──
+  function videoReady() {
+    document.getElementById("videoStatus").innerText = "✅ Video is ready to play!";
+    console.log("Video canplay event fired.");
+  }
+
+  // ── Exercise 8: save preference ──
+  function savePreference(value) {
+    if (!value) return;
+    localStorage.setItem("preferredEvent", value);
+    sessionStorage.setItem("sessionEvent", value);
+    document.getElementById("prefStatus").innerText =
+      "✅ Preference saved: " + value;
+    console.log("Saved to localStorage:", value);
+  }
+
+  // ── Exercise 8: clear preferences ──
+  function clearPreferences() {
+    localStorage.clear();
+    sessionStorage.clear();
+    document.getElementById("prefEvent").value = "";
+    document.getElementById("prefStatus").innerText = "🗑️ Preferences cleared.";
+    console.log("localStorage and sessionStorage cleared.");
+  }
+
+  // ── Exercise 9: Geolocation ──
+  function findNearbyEvents() {
+    var result = document.getElementById("locationResult");
+    result.innerText = "📡 Locating you...";
+
+    if (!navigator.geolocation) {
+      result.innerText = "❌ Geolocation is not supported by your browser.";
+      return;
+    }
+
+    var options = {
+      enableHighAccuracy: true,
+      timeout: 8000,
+      maximumAge: 0
+    };
+
+    navigator.geolocation.getCurrentPosition(
+      function (position) {
+        var lat = position.coords.latitude.toFixed(4);
+        var lon = position.coords.longitude.toFixed(4);
+        result.innerText =
+          "📍 Your location: Latitude " + lat + ", Longitude " + lon +
+          " — Showing events near you!";
+        console.log("Geolocation success:", lat, lon);
+      },
+      function (error) {
+        if (error.code === error.PERMISSION_DENIED) {
+          result.innerText = "❌ Permission denied. Please allow location access in your browser.";
+        } else if (error.code === error.TIMEOUT) {
+          result.innerText = "⏱️ Location request timed out. Please try again.";
+        } else {
+          result.innerText = "⚠️ Unable to retrieve your location.";
+        }
+        console.error("Geolocation error:", error.message);
+      },
+      options
+    );
+  }
+
+</script>
+
+</body>
+</html>

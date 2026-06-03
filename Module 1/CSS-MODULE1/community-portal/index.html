@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Community Event Portal</title>
+
+  <!-- ================================================
+       TASK 5: Google Font loaded using <link>
+       ================================================ -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- ================================================
+       TASK 1: External Stylesheet
+       All reusable CSS is written in styles.css
+       ================================================ -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- ================================================
+       TASK 1: Internal CSS (inside <style> tag)
+       Used here to set body background color
+       ================================================ -->
+  <style>
+    /* Internal CSS - body background color */
+    body {
+      background-color: #f0f4f8;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ================================================
+       NAVIGATION BAR
+       TASK 6: Bullets removed from nav list
+       TASK 10: Stacks vertically on mobile
+       ================================================ -->
+  <nav>
+    <div class="logo">🏙️ CityConnect</div>
+    <ul class="nav-links">
+      <li><a href="#task1">Task 1</a></li>
+      <li><a href="#task2">Task 2</a></li>
+      <li><a href="#task3">Task 3</a></li>
+      <li><a href="#task4">Task 4</a></li>
+      <li><a href="#task5">Task 5</a></li>
+      <li><a href="#task6">Task 6</a></li>
+      <li><a href="#task7">Task 7</a></li>
+      <li><a href="#task8">Task 8</a></li>
+      <li><a href="#task9">Task 9</a></li>
+      <li><a href="#task10">Task 10</a></li>
+      <li><a href="#task11">Task 11</a></li>
+      <li><a href="help.html" target="_blank">Help</a></li>
+    </ul>
+  </nav>
+
+  <!-- ================================================
+       TASK 3: ID Selector — #mainHeader
+       TASK 4: Linear Gradient background
+       ================================================ -->
+  <div id="mainHeader">
+    <h1>Welcome to the Community Event Portal</h1>
+    <p>Find and register for local events in your city.</p>
+  </div>
+
+  <main>
+
+    <!-- ============================================
+         TASK 1: Inline vs Internal vs External CSS
+         ============================================ -->
+    <section id="task1" class="task-section">
+      <h2>Task 1 — Inline vs Internal vs External CSS</h2>
+      <p>This task shows 3 ways to add CSS to a webpage.</p>
+
+      <!-- TASK 1: Inline style — red heading -->
+      <h3 style="color: red;">This heading is red using Inline CSS (style="color:red")</h3>
+
+      <p>✅ <strong>Inline CSS</strong> — written directly in the HTML tag using <code>style=""</code></p>
+      <p>✅ <strong>Internal CSS</strong> — written inside a <code>&lt;style&gt;</code> tag in <code>&lt;head&gt;</code> — sets body background</p>
+      <p>✅ <strong>External CSS</strong> — all other styles are in <code>styles.css</code> linked via <code>&lt;link&gt;</code></p>
+    </section>
+
+    <!-- ============================================
+         TASK 2: CSS Syntax and Comments
+         ============================================ -->
+    <section id="task2" class="task-section">
+      <h2>Task 2 — CSS Syntax and Comments</h2>
+      <p>Open <strong>styles.css</strong> to see clean, readable CSS with proper comments and indentation.</p>
+      <p>Every section in styles.css has a comment like this:</p>
+
+      <!-- Code example block -->
+      <div class="code-block">
+        /* Style for the CTA button */ <br>
+        .cta-button { <br>
+        &nbsp;&nbsp;background-color: #007BFF; <br>
+        &nbsp;&nbsp;color: white; <br>
+        &nbsp;&nbsp;padding: 10px 20px; <br>
+        }
+      </div>
+
+      <button class="cta-button">CTA Button — styled in styles.css</button>
+    </section>
+
+    <!-- ============================================
+         TASK 3: Selectors Playground
+         ============================================ -->
+    <section id="task3" class="task-section">
+      <h2>Task 3 — Selectors Playground</h2>
+      <p>This task uses 5 types of CSS selectors.</p>
+
+      <p>✅ <strong>Universal * </strong> — resets margin and padding for all elements</p>
+      <p>✅ <strong>Element h2</strong> — all h2 tags have navy color and orange underline</p>
+      <p>✅ <strong>ID #mainHeader</strong> — the banner at the top uses gradient from ID selector</p>
+      <p>✅ <strong>Class .eventCard</strong> — event cards below use this class</p>
+      <p>✅ <strong>Group h3, p</strong> — both share the same margin-bottom and line-height</p>
+
+      <!-- TASK 3: Class selector .eventCard -->
+      <div class="eventCard">
+        <h3>🎵 Music Festival</h3>
+        <p>Date: 15 June 2026 — City Park Amphitheatre</p>
+        <p>This card uses the <strong>.eventCard</strong> class selector.</p>
+      </div>
+
+      <div class="eventCard">
+        <h3>🍲 Community Food Fair</h3>
+        <p>Date: 22 June 2026 — Town Square</p>
+        <p>Border, padding, and margin applied via <strong>.eventCard</strong> class.</p>
+      </div>
+
+      <div class="eventCard">
+        <h3>⚽ City Sports Day</h3>
+        <p>Date: 29 June 2026 — City Stadium</p>
+        <p>All three cards share the same .eventCard style.</p>
+      </div>
+    </section>
+
+    <!-- ============================================
+         TASK 4: Color & Background Styling
+         ============================================ -->
+    <section id="task4" class="task-section">
+      <h2>Task 4 — Color &amp; Background Styling</h2>
+      <p>This task shows HEX colors, RGBA colors, and gradient headers.</p>
+
+      <!-- Gradient header example -->
+      <div class="gradient-box">
+        background: linear-gradient(135deg, #1a3c5e, #2980b9)
+      </div>
+      <div class="gradient-box green">
+        background: linear-gradient(90deg, #27ae60, #f39c12)
+      </div>
+
+      <h3 style="margin-top: 20px;">HEX Color Swatches:</h3>
+      <div class="color-row">
+        <div class="color-box" style="background-color: #1a3c5e;">#1a3c5e</div>
+        <div class="color-box" style="background-color: #f39c12;">#f39c12</div>
+        <div class="color-box" style="background-color: #27ae60;">#27ae60</div>
+        <div class="color-box" style="background-color: #e74c3c;">#e74c3c</div>
+      </div>
+
+      <h3 style="margin-top: 20px;">RGBA Color Swatches:</h3>
+      <div class="color-row">
+        <div class="color-box" style="background-color: rgba(26,60,94,1.0);">rgba 100%</div>
+        <div class="color-box" style="background-color: rgba(26,60,94,0.6);">rgba 60%</div>
+        <div class="color-box" style="background-color: rgba(26,60,94,0.3); color: #333;">rgba 30%</div>
+        <div class="color-box" style="background-color: rgba(243,156,18,0.8);">rgba orange</div>
+      </div>
+
+      <p class="note">The body has a background texture image with a fallback color — see styles.css</p>
+    </section>
+
+    <!-- ============================================
+         TASK 5: Typography
+         ============================================ -->
+    <section id="task5" class="task-section">
+      <h2>Task 5 — Typography: Fonts and Text</h2>
+      <p>Google Font <strong>Poppins</strong> is loaded via &lt;link&gt; in the &lt;head&gt;.</p>
+
+      <p class="typo-upper">text-transform: uppercase — letter-spacing: 3px</p>
+      <p class="typo-italic">font-style: italic — text-align: justify — line-height: 2.0 — This is a sample paragraph showing how text looks when justified with a bigger line height for better readability.</p>
+      <p class="typo-small">font-size: 13px — text-align: center — text-transform: capitalize — letter-spacing: 1.5px</p>
+
+      <h3 style="margin-top: 20px;">Font Weight Examples:</h3>
+      <p style="font-weight: 400; font-family: 'Poppins', sans-serif;">font-weight: 400 — Regular</p>
+      <p style="font-weight: 600; font-family: 'Poppins', sans-serif;">font-weight: 600 — Semi Bold</p>
+      <p style="font-weight: 700; font-family: 'Poppins', sans-serif;">font-weight: 700 — Bold</p>
+    </section>
+
+    <!-- ============================================
+         TASK 6: Link and List Styling
+         ============================================ -->
+    <section id="task6" class="task-section">
+      <h2>Task 6 — Link and List Styling</h2>
+      <p>Hover over the links below to see pseudo-classes in action.</p>
+
+      <div class="link-examples">
+        <a href="#task6" class="demo-link">Hover over me (:hover)</a>
+        <a href="#task1" class="demo-link">Click me (:active)</a>
+        <a href="#task2" class="demo-link">Already visited? (:visited)</a>
+      </div>
+
+      <h3 style="margin-top: 20px;">List with Bullets — list-style-type: square:</h3>
+      <ul class="bullet-list">
+        <li>Annual Music Festival — 15 June</li>
+        <li>Community Food Fair — 22 June</li>
+        <li>City Sports Day — 29 June</li>
+        <li>Art Exhibition — 5 July</li>
+      </ul>
+
+      <h3 style="margin-top: 20px;">List without Bullets — list-style-type: none (used in nav):</h3>
+      <ul class="no-bullet-list">
+        <li>Home</li>
+        <li>Events</li>
+        <li>Contact</li>
+      </ul>
+    </section>
+
+    <!-- ============================================
+         TASK 7: Table Styling
+         ============================================ -->
+    <section id="task7" class="task-section">
+      <h2>Task 7 — Table Styling</h2>
+      <p>Events table with borders, zebra stripes, and center alignment.</p>
+
+      <table class="events-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Fee</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🎵 Music Festival</td>
+            <td>15 Jun 2026</td>
+            <td>City Park</td>
+            <td>FREE</td>
+            <td>Open</td>
+          </tr>
+          <tr>
+            <td>🍲 Food Fair</td>
+            <td>22 Jun 2026</td>
+            <td>Town Square</td>
+            <td>₹50</td>
+            <td>Open</td>
+          </tr>
+          <tr>
+            <td>⚽ Sports Day</td>
+            <td>29 Jun 2026</td>
+            <td>City Stadium</td>
+            <td>₹20</td>
+            <td>Open</td>
+          </tr>
+          <tr>
+            <td>🎨 Art Exhibition</td>
+            <td>5 Jul 2026</td>
+            <td>Art Centre</td>
+            <td>₹30</td>
+            <td>Coming Soon</td>
+          </tr>
+          <tr>
+            <td>🏥 Health Camp</td>
+            <td>12 Jul 2026</td>
+            <td>Community Hall</td>
+            <td>FREE</td>
+            <td>Open</td>
+          </tr>
+          <tr>
+            <td>🌳 Tree Plantation</td>
+            <td>19 Jul 2026</td>
+            <td>River Bank</td>
+            <td>FREE</td>
+            <td>Open</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">✅ border-collapse: collapse &nbsp;|&nbsp; ✅ nth-child(even) zebra stripes &nbsp;|&nbsp; ✅ text-align: center</p>
+    </section>
+
+    <!-- ============================================
+         TASK 8: Box Model & Layout
+         ============================================ -->
+    <section id="task8" class="task-section">
+      <h2>Task 8 — Box Model &amp; Layout</h2>
+      <p>Shows margin, padding, border, outline, visibility:hidden and display:none.</p>
+
+      <h3>Box Model Demo — border + padding + margin:</h3>
+      <div class="box-row">
+        <div class="box-demo box1">border: 3px solid navy<br>padding: 20px<br>margin: 10px</div>
+        <div class="box-demo box2">border: 3px dashed orange<br>padding: 15px<br>margin: 15px</div>
+        <div class="box-demo box3">border: 2px solid green<br>padding: 25px<br>margin: 5px</div>
+      </div>
+
+      <h3 style="margin-top: 20px;">Form Input with Outline on Focus:</h3>
+      <p class="note">Click inside the input below — it gets an orange outline</p>
+      <div class="form-group">
+        <label for="testInput">Your Name:</label><br>
+        <input type="text" id="testInput" placeholder="Click here to see outline...">
+      </div>
+
+      <h3 style="margin-top: 20px;">visibility:hidden vs display:none:</h3>
+      <div class="visibility-demo">
+        <div class="vis-col">
+          <p class="note">visibility: hidden</p>
+          <div class="demo-box visible-box">Box A — Visible</div>
+          <div class="demo-box hidden-vis">Box B — visibility:hidden (space kept)</div>
+          <div class="demo-box visible-box">Box C — Visible</div>
+          <p class="note">↑ Gap exists where Box B is</p>
+        </div>
+        <div class="vis-col">
+          <p class="note">display: none</p>
+          <div class="demo-box visible-box">Box A — Visible</div>
+          <div class="demo-box hidden-disp">Box B — display:none (removed)</div>
+          <div class="demo-box visible-box">Box C — Visible</div>
+          <p class="note">↑ No gap — Box B is gone</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         TASK 9: Multiple Columns
+         ============================================ -->
+    <section id="task9" class="task-section">
+      <h2>Task 9 — Multiple Columns (Newspaper Style)</h2>
+      <p>Community bulletin displayed in 2 columns using CSS3 multi-column layout.</p>
+
+      <div class="news-columns">
+        <h4>🎉 Music Festival Returns</h4>
+        <p>
+          The Annual Music Festival is back this June at City Park Amphitheatre.
+          Featuring over 20 local bands and artists, this free event is open to all residents.
+          Gates open at 5 PM. Bring your family and enjoy the evening.
+        </p>
+
+        <h4>🍲 Food Fair This June</h4>
+        <p>
+          The Community Food Fair will showcase 50 stalls from local restaurants and home cooks.
+          Sample traditional dishes and artisan desserts. Entry fee is just ₹50.
+          All proceeds go to the city's hunger relief fund. Don't miss it!
+        </p>
+
+        <h4>⚽ Sports Day Registration</h4>
+        <p>
+          Register now for the City Sports Day. Events include cricket, football, and athletics.
+          Categories for children, adults, and seniors. Register online before 10 June.
+          Prizes for all winners sponsored by the city council.
+        </p>
+
+        <h4>🌳 Green City Drive</h4>
+        <p>
+          Join 500 volunteers this July to plant 2,000 native trees along the river bank.
+          Help improve air quality and reduce city temperatures. Breakfast provided.
+          Sign up on the portal or visit City Hall. All ages welcome.
+        </p>
+      </div>
+
+      <p class="note">✅ column-count: 2 &nbsp;|&nbsp; ✅ column-gap: 30px &nbsp;|&nbsp; ✅ column-rule: 1px solid gray</p>
+    </section>
+
+    <!-- ============================================
+         TASK 10: Responsive Design
+         ============================================ -->
+    <section id="task10" class="task-section">
+      <h2>Task 10 — Responsive Web Design</h2>
+      <p>The page adjusts for mobile screens below 768px wide.</p>
+
+      <ul class="bullet-list">
+        <li>✅ <strong>@media (max-width: 768px)</strong> — navbar stacks vertically</li>
+        <li>✅ <strong>Font sizes reduce</strong> — h1, h2 get smaller on mobile</li>
+        <li>✅ <strong>Section width</strong> uses <strong>%</strong> — section cards use width: 95%</li>
+        <li>✅ <strong>Table scrolls</strong> horizontally on small screens</li>
+        <li>✅ <strong>Box demo</strong> stacks vertically on mobile</li>
+      </ul>
+
+      <p class="note">💡 To test: Press F12 → click the phone icon (Ctrl+Shift+M) → choose a mobile device</p>
+
+      <!-- % / vw / vh demo -->
+      <div class="responsive-demo">
+        <div class="rbox">width: 30%</div>
+        <div class="rbox">width: 30%</div>
+        <div class="rbox">width: 30%</div>
+      </div>
+      <p class="note">↑ These boxes use % widths — resize the browser to see them respond</p>
+    </section>
+
+    <!-- ============================================
+         TASK 11: Debug and Testing with DevTools
+         ============================================ -->
+    <section id="task11" class="task-section">
+      <h2>Task 11 — Debug and Test with Chrome DevTools</h2>
+      <p>Use Chrome DevTools to inspect, edit, and debug this page.</p>
+
+      <ul class="bullet-list">
+        <li><strong>F12</strong> — Opens Chrome DevTools</li>
+        <li><strong>Elements tab</strong> — Click any element → see CSS applied on the right panel</li>
+        <li><strong>Ctrl+Shift+M</strong> — Device Toolbar — simulate mobile/tablet screen sizes</li>
+        <li><strong>Styles panel</strong> — Edit any CSS value live — changes appear instantly</li>
+        <li><strong>Network tab → reload page (F5)</strong> — Find styles.css in the list → confirm it shows <strong>200 OK</strong></li>
+        <li><strong>VS Code Live Server</strong> — Right-click index.html → "Open with Live Server" → opens at http://127.0.0.1:5500/index.html</li>
+      </ul>
+
+      <div class="devtools-tip">
+        💡 <strong>Try this now:</strong> Press F12 → Elements tab → click the red heading in Task 1
+        → in the Styles panel on the right, change <code>color: red</code> to <code>color: blue</code>
+        → the heading changes live!
+      </div>
+
+      <div class="devtools-tip" style="margin-top: 12px;">
+        💡 <strong>Check external CSS loaded:</strong> Press F12 → Network tab → Press F5 to reload
+        → Look for <strong>styles.css</strong> in the list → Status should be <strong>200</strong>
+      </div>
+
+      <div class="devtools-tip" style="margin-top: 12px;">
+        💡 <strong>Direct link to this section:</strong>
+        <code>http://127.0.0.1:5500/index.html#task11</code>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================
+       FOOTER
+       ================================================ -->
+  <footer>
+    <p>&copy; 2026 CityConnect — Local Community Event Portal. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Local Community Event Portal</title>
+
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- jQuery CDN (for Exercise 14) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- ===========================
+       NAVBAR
+  ============================ -->
+  <nav class="navbar">
+    <div class="nav-brand">🏘️ Community Portal</div>
+    <ul class="nav-links">
+      <li><a href="#events">Events</a></li>
+      <li><a href="#register">Register</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===========================
+       HERO SECTION
+  ============================ -->
+  <header class="hero">
+    <h1>Welcome to the Local Community Event Portal</h1>
+    <p>Discover and register for events happening near you!</p>
+  </header>
+
+  <!-- ===========================
+       SEARCH & FILTER SECTION
+       Exercise 8: keydown search, onchange filter
+  ============================ -->
+  <section class="controls" id="events">
+    <h2>Find Events</h2>
+
+    <!-- Search box - keydown event in main.js -->
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="🔍 Search events by name..."
+    />
+
+    <!-- Category filter - onchange event in main.js -->
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="music">Music</option>
+      <option value="workshop">Workshop</option>
+      <option value="sports">Sports</option>
+      <option value="food">Food</option>
+    </select>
+
+    <!-- Loading text shown during async fetch (Exercise 9) -->
+    <p id="loadingText" style="display:none;">⏳ Loading events, please wait...</p>
+  </section>
+
+  <!-- ===========================
+       EVENT CARDS CONTAINER
+       Exercise 7: Cards injected by JS using createElement()
+  ============================ -->
+  <section class="events-container" id="eventsContainer">
+    <!-- Event cards will be dynamically created here by main.js -->
+  </section>
+
+  <!-- ===========================
+       REGISTRATION FORM
+       Exercise 11: Form handling, preventDefault, validation
+  ============================ -->
+  <section class="form-section" id="register">
+    <h2>Register for an Event</h2>
+    <form id="registrationForm">
+
+      <!-- Name input -->
+      <label for="userName">Your Name:</label>
+      <input type="text" id="userName" placeholder="Enter your name" />
+      <span class="error-msg" id="nameError"></span>
+
+      <!-- Email input -->
+      <label for="userEmail">Your Email:</label>
+      <input type="email" id="userEmail" placeholder="Enter your email" />
+      <span class="error-msg" id="emailError"></span>
+
+      <!-- Event selection -->
+      <label for="eventSelect">Select Event:</label>
+      <select id="eventSelect">
+        <option value="">-- Choose an Event --</option>
+      </select>
+      <span class="error-msg" id="eventError"></span>
+
+      <!-- Submit button -->
+      <button type="submit" id="submitBtn">✅ Register Now</button>
+
+      <!-- Success / Failure message area (Exercise 12) -->
+      <p id="formMessage"></p>
+    </form>
+  </section>
+
+  <!-- ===========================
+       EVENT TABLE (Object.entries demo)
+       Exercise 5: Shows event object key-value pairs
+  ============================ -->
+  <section class="table-section" id="about">
+    <h2>Event Details Table</h2>
+    <p>This table is generated using <code>Object.entries()</code> on the first event object.</p>
+    <table id="eventTable">
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- Rows added by JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===========================
+       JQUERY DEMO SECTION
+       Exercise 14: jQuery fadeIn/fadeOut demo
+  ============================ -->
+  <section class="jquery-section">
+    <h2>jQuery Demo (Exercise 14)</h2>
+    <p>Click the button below to see jQuery <code>fadeIn()</code> and <code>fadeOut()</code>:</p>
+    <button id="jqueryBtn">✨ Toggle Message (jQuery)</button>
+    <div id="jqueryMessage">
+      🎉 jQuery is working! This message uses <strong>fadeIn()</strong> and <strong>fadeOut()</strong>.
+      <br/><br/>
+      💡 <strong>Why use React or Vue?</strong><br/>
+      Frameworks like React and Vue make it easy to build large, complex apps
+      by using <em>components</em> — reusable pieces of UI — and managing
+      data changes automatically, so you don't have to manually update the DOM.
+    </div>
+  </section>
+
+  <!-- ===========================
+       DEBUGGING INFO SECTION
+       Exercise 13: Explains DevTools usage
+  ============================ -->
+  <section class="debug-section">
+    <h2>🛠️ Debugging Tips (Exercise 13)</h2>
+    <ul>
+      <li>Open Chrome DevTools with <strong>F12</strong> or right-click → Inspect</li>
+      <li>Go to the <strong>Console</strong> tab to see <code>console.log()</code> output</li>
+      <li>Go to the <strong>Network</strong> tab to inspect fetch/API requests</li>
+      <li>Click <strong>Sources</strong> tab → open main.js → click line numbers to add breakpoints</li>
+      <li>Hover over variables in breakpoint mode to inspect their values</li>
+      <li>Use <code>console.log(formData)</code> to check what data is being submitted</li>
+    </ul>
+  </section>
+
+  <!-- ===========================
+       FOOTER
+  ============================ -->
+  <footer>
+    <p>© 2025 Local Community Event Portal | Built for JavaScript Practice 🚀</p>
+  </footer>
+
+  <!-- ===========================
+       Link to external JS file
+       Exercise 1: <script src="main.js"></script>
+  ============================ -->
+  <script src="main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+/*
+  ============================================================
+  style.css – Custom styles for Bootstrap 5 Exercise Project
+  Author  : Internship Submission
+  Fonts   : Syne (headings) + DM Sans (body)
+  ============================================================
+*/
+
+/* ── 1. CSS Custom Properties ─────────────────────────────── */
+:root {
+  --bs-font-sans-serif: 'DM Sans', system-ui, sans-serif;
+  --accent-purple: #6200ea;
+  --accent-teal:   #03dac6;
+  --surface:       #f8f9fa;
+  --card-radius:   0.875rem;
+  --transition:    0.22s ease;
+}
+
+/* ── 2. Base ───────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--bs-font-sans-serif);
+  background-color: #ffffff;
+  color: #1a1a2e;
+  /* bottom padding so fixed footer bar never covers content */
+  padding-bottom: 52px;
+}
+
+/* ── 3. Typography overrides ─────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Syne', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ── 4. Section title badge style ───────────────────────── */
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.badge-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25em 0.75em;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── 5. Hero Section ─────────────────────────────────────── */
+.hero-section {
+  background: linear-gradient(135deg, #0d1b2a 0%, #1b2d45 50%, #0d6efd22 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 50%, rgba(13,110,253,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(102,16,242,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-section .container { position: relative; z-index: 1; }
+
+/* ── 6. Navbar tweaks ────────────────────────────────────── */
+#mainNav {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+#mainNav .nav-link {
+  transition: color var(--transition);
+  font-size: 0.9rem;
+}
+
+#mainNav .nav-link:hover {
+  color: #0d6efd !important;
+}
+
+/* ── 7. Grid demo cards ──────────────────────────────────── */
+.grid-card {
+  background: #fff;
+  border: 1.5px solid #e9ecef;
+  border-radius: var(--card-radius);
+  padding: 1.25rem;
+  text-align: center;
+  transition: box-shadow var(--transition), transform var(--transition);
+  height: 100%;
+}
+
+.grid-card:hover {
+  box-shadow: 0 8px 24px rgba(13,110,253,0.12);
+  transform: translateY(-3px);
+}
+
+/* ── 8. Sidebar & Content boxes ─────────────────────────── */
+.sidebar-box {
+  background: linear-gradient(135deg, #e8f0fe, #f0f4ff);
+  border: 1.5px solid #c7d7f9;
+}
+
+.content-box {
+  background: #f8f9fa;
+  border: 1.5px solid #dee2e6;
+}
+
+/* ── 9. Code blocks ──────────────────────────────────────── */
+.code-block {
+  background: #0d1b2a;
+  color: #a8d8ea;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  padding: 1rem 1.25rem;
+  border-radius: 0.625rem;
+  overflow-x: auto;
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.code-block code {
+  color: inherit;
+  background: none;
+  font-size: inherit;
+}
+
+/* ── 10. Bootstrap 5 card overrides ─────────────────────── */
+.card {
+  border-radius: var(--card-radius);
+}
+
+.card-header {
+  border-top-left-radius: var(--card-radius) !important;
+  border-top-right-radius: var(--card-radius) !important;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+/* ── 11. Icon tiles (Exercise 17 showcase) ───────────────── */
+.icon-tile {
+  background: #fff;
+  border: 1.5px solid #e9ecef;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  min-width: 72px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.icon-tile:hover {
+  box-shadow: 0 6px 18px rgba(13,110,253,0.15);
+  transform: translateY(-2px);
+}
+
+.icon-tile p {
+  font-size: 0.65rem;
+  color: #6c757d;
+  margin-top: 0.4rem;
+  margin-bottom: 0;
+}
+
+/* ── 12. Social icons in footer ──────────────────────────── */
+.social-icon {
+  color: #adb5bd;
+  text-decoration: none;
+  transition: color var(--transition), transform var(--transition);
+  display: inline-flex;
+}
+
+.social-icon:hover {
+  color: #0d6efd;
+  transform: translateY(-3px);
+}
+
+/* ── 13. Fixed bottom bar (Exercise 16.1) ────────────────── */
+.fixed-bottom-bar {
+  height: 40px;
+  background: rgba(13, 27, 42, 0.97);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.78rem;
+  z-index: 1040;
+}
+
+/* ── 14. Accordion tweaks ────────────────────────────────── */
+.accordion-button:not(.collapsed) {
+  background: #e8f0fe;
+  color: #0d6efd;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+}
+
+/* ── 15. Pricing cards hover ─────────────────────────────── */
+.card:hover .btn-primary,
+.card:hover .btn-outline-primary {
+  transform: none; /* prevent double transform */
+}
+
+/* ── 16. Button hover lift ───────────────────────────────── */
+.btn {
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* ── 17. Form focus glow ─────────────────────────────────── */
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.2);
+  border-color: #0d6efd;
+}
+
+/* ── 18. Nav-tabs bottom border override ─────────────────── */
+.nav-tabs .nav-link {
+  border-radius: 0.5rem 0.5rem 0 0;
+  color: #495057;
+  font-size: 0.9rem;
+  transition: color var(--transition);
+}
+
+.nav-tabs .nav-link:hover {
+  color: #0d6efd;
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: 600;
+}
+
+/* ── 19. Nav-pills ───────────────────────────────────────── */
+.nav-pills .nav-link {
+  color: #495057;
+  font-size: 0.9rem;
+  border-radius: 2rem;
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+  background: #e8f0fe;
+  color: #0d6efd;
+}
+
+/* ── 20. Utility: purple helper ──────────────────────────── */
+.text-purple { color: #6f42c1 !important; }
+
+/* ── 21. Responsive – reduce hero padding on mobile ──────── */
+@media (max-width: 576px) {
+  .hero-section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+}
+
+/* ── 22. Smooth section offset for sticky navbar ─────────── */
+section[id] {
+  scroll-margin-top: 70px;
+}

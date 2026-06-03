@@ -1,0 +1,748 @@
+/* ============================================================
+   styles.css — Local Community Event Portal
+   TASK 1: This is the EXTERNAL stylesheet
+   TASK 2: Clean CSS with comments and consistent indentation
+   ============================================================ */
+
+
+/* ============================================================
+   TASK 3: Universal Selector
+   Resets margin and padding for all elements
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ============================================================
+   TASK 3: Element Selector — styles all <body> tags
+   TASK 4: RGBA fallback background color
+   TASK 5: Google Font Poppins applied to body
+   ============================================================ */
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  /* TASK 4: RGBA color as fallback before background image loads */
+  background-color: rgba(240, 244, 248, 1);
+  /* TASK 4: Background image on body with fallback */
+  background-image: url('https://www.transparenttextures.com/patterns/diagmonds-light.png');
+  color: #333333;
+  line-height: 1.6;
+}
+
+
+/* ============================================================
+   TASK 2 + TASK 6: Navbar styles
+   TASK 6: list-style removed, spacing added to list items
+   ============================================================ */
+
+/* Navbar container */
+nav {
+  background-color: #1a3c5e;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Logo text */
+nav .logo {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* TASK 6: Remove bullets from navigation list */
+nav .nav-links {
+  list-style-type: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* TASK 6: Add padding and margin to nav list items */
+nav .nav-links li {
+  padding: 2px;
+  margin: 0 2px;
+}
+
+/* TASK 6: Style nav links using :link pseudo-class */
+nav .nav-links li a:link {
+  color: #cce0ff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: block;
+}
+
+/* TASK 6: :visited pseudo-class */
+nav .nav-links li a:visited {
+  color: #aac4e8;
+}
+
+/* TASK 6: :hover pseudo-class */
+nav .nav-links li a:hover {
+  background-color: #f39c12;
+  color: #ffffff;
+}
+
+/* TASK 6: :active pseudo-class */
+nav .nav-links li a:active {
+  background-color: #d68910;
+  color: #ffffff;
+}
+
+
+/* ============================================================
+   TASK 3: ID Selector — #mainHeader banner
+   TASK 4: Linear gradient background
+   ============================================================ */
+#mainHeader {
+  /* TASK 4: Linear gradient on the header banner */
+  background: linear-gradient(135deg, #1a3c5e 0%, #2980b9 100%);
+  color: #ffffff;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+/* TASK 3: Element Selector — styles all h1 tags */
+#mainHeader h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#mainHeader p {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+
+/* ============================================================
+   Shared task section card
+   ============================================================ */
+
+/* Style for each task section card */
+.task-section {
+  background: #ffffff;
+  margin: 16px auto;
+  max-width: 900px;
+  /* TASK 10: width in % for flexible layout */
+  width: 95%;
+  padding: 28px 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ============================================================
+   TASK 3: Element Selector — styles ALL h2 elements
+   ============================================================ */
+h2 {
+  color: #1a3c5e;
+  font-size: 20px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f39c12;
+}
+
+
+/* ============================================================
+   TASK 3: Grouping Selector — h3 and p share same styles
+   ============================================================ */
+h3, p {
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+
+h3 {
+  color: #1a3c5e;
+  font-size: 16px;
+}
+
+
+/* ============================================================
+   TASK 2: Style for main CTA button
+   (matches exact example from the PDF)
+   ============================================================ */
+
+/* Style for main CTA button */
+.cta-button {
+  background-color: #007BFF;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Poppins', Arial, sans-serif;
+  margin-top: 10px;
+}
+
+/* CTA button hover effect */
+.cta-button:hover {
+  background-color: #0056b3;
+}
+
+
+/* ============================================================
+   Code block display
+   ============================================================ */
+.code-block {
+  background-color: #f4f4f4;
+  border: 1px solid #ddd;
+  padding: 14px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 13px;
+  color: #333;
+  margin: 14px 0;
+  line-height: 1.9;
+}
+
+
+/* ============================================================
+   TASK 3: Class Selector — .eventCard
+   TASK 8: border, padding, margin added to event cards
+   ============================================================ */
+
+/* Style for event card containers */
+.eventCard {
+  /* TASK 8: border on event card */
+  border: 2px solid #2980b9;
+  /* TASK 8: padding inside event card */
+  padding: 16px 20px;
+  /* TASK 8: margin outside event card */
+  margin: 14px 0;
+  border-radius: 8px;
+  background-color: #f0f7ff;
+}
+
+.eventCard h3 {
+  color: #1a3c5e;
+  margin-bottom: 6px;
+}
+
+
+/* ============================================================
+   TASK 4: Color & Background — gradient boxes
+   ============================================================ */
+
+/* Gradient header box demo */
+.gradient-box {
+  /* TASK 4: Linear gradient */
+  background: linear-gradient(135deg, #1a3c5e, #2980b9);
+  color: #ffffff;
+  padding: 14px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* Second gradient box — green to orange */
+.gradient-box.green {
+  background: linear-gradient(90deg, #27ae60, #f39c12);
+}
+
+/* Color swatch row */
+.color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Individual color swatch box */
+.color-box {
+  width: 130px;
+  height: 65px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ============================================================
+   TASK 5: Typography styles
+   font-family, font-size, font-style, font-weight
+   text-align, text-transform, letter-spacing, line-height
+   ============================================================ */
+
+/* Uppercase with letter spacing */
+.typo-upper {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #1a3c5e;
+  margin: 14px 0;
+}
+
+/* Italic, justified, big line height */
+.typo-italic {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  font-style: italic;
+  text-align: justify;
+  line-height: 2.0;
+  letter-spacing: 0.4px;
+  color: #555;
+}
+
+/* Small centered caption style */
+.typo-small {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  text-align: center;
+  text-transform: capitalize;
+  letter-spacing: 1.5px;
+  color: #888;
+  margin-top: 10px;
+}
+
+
+/* ============================================================
+   TASK 6: Link and List Styling
+   ============================================================ */
+
+/* Link demo area */
+.link-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 12px 0;
+}
+
+/* Demo link — :link state */
+a.demo-link:link {
+  color: #1a3c5e;
+  font-weight: 600;
+  text-decoration: underline;
+  font-size: 15px;
+}
+
+/* Demo link — :visited state */
+a.demo-link:visited {
+  color: #8e44ad;
+}
+
+/* Demo link — :hover state */
+a.demo-link:hover {
+  color: #f39c12;
+  text-decoration: none;
+  background-color: #fff3cd;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* Demo link — :active state */
+a.demo-link:active {
+  color: #e74c3c;
+}
+
+/* List with square bullets */
+.bullet-list {
+  list-style-type: square;
+  list-style-position: inside;
+  padding: 8px 0;
+}
+
+/* TASK 6: padding and margin on list items */
+.bullet-list li {
+  padding: 6px 0;
+  margin: 3px 0;
+  font-size: 14px;
+  color: #444;
+}
+
+/* List without bullets */
+.no-bullet-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.no-bullet-list li {
+  padding: 5px 0;
+  margin: 3px 0;
+  font-size: 14px;
+  color: #444;
+}
+
+
+/* ============================================================
+   TASK 7: Table Styling
+   border-collapse, padding, background, zebra stripes
+   ============================================================ */
+
+/* Wrapper to allow horizontal scroll on mobile */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+/* Events table */
+.events-table {
+  width: 100%;
+  /* TASK 7: Remove double borders */
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* TASK 7: Table header cells */
+.events-table th {
+  background-color: #1a3c5e;
+  color: #ffffff;
+  /* TASK 7: padding on th */
+  padding: 12px 14px;
+  /* TASK 7: center alignment */
+  text-align: center;
+  border: 1px solid #1a3c5e;
+  font-weight: 600;
+}
+
+/* TASK 7: Table data cells */
+.events-table td {
+  /* TASK 7: padding on td */
+  padding: 10px 14px;
+  /* TASK 7: center alignment */
+  text-align: center;
+  /* TASK 7: border on td */
+  border: 1px solid #dddddd;
+  color: #444444;
+}
+
+/* TASK 7: Zebra striping using nth-child(even) */
+.events-table tr:nth-child(even) {
+  background-color: #eaf2ff;
+}
+
+/* Odd rows stay white */
+.events-table tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* Highlight row on hover */
+.events-table tr:hover {
+  background-color: #fff3cd;
+}
+
+
+/* ============================================================
+   TASK 8: Box Model — border, padding, margin, outline
+   ============================================================ */
+
+/* Box demo row */
+.box-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Base box demo style */
+.box-demo {
+  padding: 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 150px;
+  line-height: 1.8;
+}
+
+/* Box 1 — solid navy border */
+.box1 {
+  background-color: #eaf2ff;
+  border: 3px solid #1a3c5e;
+  margin: 10px;
+  color: #1a3c5e;
+}
+
+/* Box 2 — dashed orange border */
+.box2 {
+  background-color: #fff9e6;
+  border: 3px dashed #f39c12;
+  margin: 15px;
+  color: #856404;
+}
+
+/* Box 3 — solid green border */
+.box3 {
+  background-color: #eafaf1;
+  border: 2px solid #27ae60;
+  margin: 5px;
+  color: #155724;
+}
+
+/* Form group */
+.form-group {
+  margin-top: 10px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a3c5e;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* TASK 8: Input base style */
+.form-group input {
+  padding: 9px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 14px;
+  width: 100%;
+  max-width: 400px;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* TASK 8: Outline when input is focused */
+.form-group input:focus {
+  outline: 3px solid #f39c12;
+  border-color: #1a3c5e;
+}
+
+/* visibility:hidden vs display:none demo */
+.visibility-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.vis-col {
+  flex: 1;
+  min-width: 200px;
+}
+
+.demo-box {
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  margin: 6px 0;
+}
+
+/* Visible demo boxes */
+.visible-box {
+  background-color: #eaf2ff;
+  border: 2px solid #2980b9;
+  color: #1a3c5e;
+}
+
+/* TASK 8: visibility:hidden — element invisible but space is kept */
+.hidden-vis {
+  visibility: hidden;
+  background-color: #ffeeba;
+  border: 2px solid #f39c12;
+}
+
+/* TASK 8: display:none — element completely removed from layout */
+.hidden-disp {
+  display: none;
+}
+
+
+/* ============================================================
+   TASK 9: Multiple Columns
+   Newspaper-style 2-column layout
+   ============================================================ */
+
+/* Community news section */
+.news-columns {
+  /* TASK 9: Two columns */
+  column-count: 2;
+  /* TASK 9: Gap between columns */
+  column-gap: 30px;
+  /* TASK 9: Divider line between columns */
+  column-rule: 1px solid gray;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #444444;
+  text-align: justify;
+  margin-top: 12px;
+}
+
+/* Heading inside newspaper columns */
+.news-columns h4 {
+  color: #1a3c5e;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  break-after: avoid;
+}
+
+/* Paragraph inside newspaper columns */
+.news-columns p {
+  margin-bottom: 14px;
+}
+
+
+/* ============================================================
+   Responsive demo boxes
+   ============================================================ */
+.responsive-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Uses % width — responsive */
+.rbox {
+  width: 30%;
+  background-color: #1a3c5e;
+  color: #ffffff;
+  padding: 14px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* ============================================================
+   Task 11: DevTools tip boxes
+   ============================================================ */
+.devtools-tip {
+  background-color: #fff3cd;
+  border-left: 4px solid #f39c12;
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.devtools-tip code {
+  background-color: #f4f4f4;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-family: monospace;
+}
+
+
+/* ============================================================
+   Small note / tip text
+   ============================================================ */
+.note {
+  font-size: 12px;
+  color: #888888;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+
+/* ============================================================
+   Gradient header section
+   ============================================================ */
+.gradient-header {
+  background: linear-gradient(135deg, #1a3c5e, #27ae60);
+  color: #ffffff;
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.gradient-header h3 {
+  color: #ffffff;
+  margin: 0;
+}
+
+
+/* ============================================================
+   TASK 10: Footer
+   ============================================================ */
+footer {
+  background-color: #1a3c5e;
+  color: #cce0ff;
+  text-align: center;
+  padding: 18px;
+  font-size: 14px;
+  margin-top: 24px;
+}
+
+
+/* ============================================================
+   TASK 10: Responsive Web Design
+   Media query for screens smaller than 768px
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* Stack navbar links vertically on mobile */
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav .nav-links {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  nav .nav-links li a:link,
+  nav .nav-links li a:visited {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Reduce font sizes on mobile */
+  #mainHeader h1 {
+    font-size: 20px;
+  }
+
+  h2 {
+    font-size: 17px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  /* Make responsive boxes full width on mobile */
+  .rbox {
+    width: 100%;
+  }
+
+  /* Stack box demo vertically on mobile */
+  .box-row {
+    flex-direction: column;
+  }
+
+  /* Stack visibility demo on mobile */
+  .visibility-demo {
+    flex-direction: column;
+  }
+
+  /* Table scrolls horizontally on mobile */
+  .events-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* Newspaper drops to 1 column on mobile */
+  .news-columns {
+    column-count: 1;
+  }
+
+  /* Full width form input on mobile */
+  .form-group input {
+    max-width: 100%;
+  }
+}
